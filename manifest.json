@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing URL Detector",
+  "version": "1.0",
+  "description": "Detects whether a visited website is legitimate or phishing using a Random Forest model.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png.png",
+    "48": "icons/icon48.png.png",
+    "128": "icons/icon128.png.png"
+  },
+  "action": {
+    "default_title": "Phishing Detector",
+    "default_icon": {
+      "16": "icons/icon16.png.png",
+      "48": "icons/icon48.png.png",
+      "128": "icons/icon128.png.png"
+    }
+  }
+}
